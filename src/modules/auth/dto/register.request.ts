@@ -3,4 +3,5 @@ export type RegisterRequest = {
   password: string;
   fkGerente?: string | null;
   fkGestorFundo?: string | null;
+  fkPerfil?: string | number | null;
 };

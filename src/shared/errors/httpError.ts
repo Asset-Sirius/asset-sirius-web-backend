@@ -18,6 +18,18 @@ export class Unauthorized extends HttpError {
   }
 }
 
+export class Forbidden extends HttpError {
+  constructor(message = 'Forbidden') {
+    super(message, 403);
+  }
+}
+
+export class NotFound extends HttpError {
+  constructor(message = 'Not Found') {
+    super(message, 404);
+  }
+}
+
 export class Conflict extends HttpError {
   constructor(message = 'Conflict') {
     super(message, 409);

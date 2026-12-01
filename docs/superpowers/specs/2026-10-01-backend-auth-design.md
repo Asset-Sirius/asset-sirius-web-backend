@@ -9,7 +9,7 @@ Overview
 
 Decisions
 - DB-agnostic: IUserRepository interface + in-memory implementation.
-- Authentication tokens removed (no JWT used in this design).
+- JWT: HS256, secret via JWT_SECRET, expiresIn via JWT_EXPIRES_IN (default 1h). Access control: see docs/access-control.md.
 - Passwords: hashed with bcryptjs; database column needs to accept bcrypt hashes (VARCHAR(255)).
 - Token storage on frontend: sessionStorage (note: vulnerable to XSS; recommend HttpOnly cookie later).
 

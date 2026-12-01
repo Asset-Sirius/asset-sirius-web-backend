@@ -2,18 +2,25 @@ import express from 'express';
 import { json } from 'express';
 import cors from 'cors';
 import authModule from './modules/auth';
+import profileRoutes from './modules/profiles/controller/profile.controller';
+import userRoutes from './modules/users/controller/user.controller';
+import { errorHandler } from './shared/middleware/errorHandler';
 import pool from './db';
 
 export function createApp() {
   const app = express();
-  app.use(json());
+  app.disable('x-powered-by');
+  app.use(json({ limit: '100kb' }));
 
   // enable CORS; allow specific origin via FRONTEND_ORIGIN or allow all for development
   const origin = process.env.FRONTEND_ORIGIN || '*';
   app.use(cors({ origin }));
 
-  // mount api routes
+  // rotas públicas: /api/auth/login, /api/health
+  // rotas protegidas (JWT + permissão): /api/auth/register, /api/auth/me, /api/profiles, /api/users
   app.use('/api/auth', authModule);
+  app.use('/api/profiles', profileRoutes);
+  app.use('/api/users', userRoutes);
 
   // health route that actually tests DB connectivity
   app.get('/api/health', async (_req, res) => {
@@ -26,6 +33,8 @@ export function createApp() {
       res.status(500).json({ status: 'error', db: 'unreachable' });
     }
   });
+
+  app.use(errorHandler);
 
   return app;
 }
